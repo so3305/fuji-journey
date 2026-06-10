@@ -82,8 +82,13 @@ export default function HeroSlider() {
               <p className="text-white/60 text-[11px] md:text-xs tracking-[0.35em] uppercase font-sans mb-5">
                 {slide.eyebrow}
               </p>
-              <h1 className="text-white text-4xl md:text-6xl lg:text-7xl font-serif font-bold leading-tight mb-6 whitespace-pre-line">
-                {slide.title}
+              <h1 className="text-white text-4xl md:text-6xl lg:text-7xl font-serif font-bold leading-tight mb-6">
+                {slide.title.split("\n").map((line, i, arr) => (
+                  <span key={i}>
+                    {line}
+                    {i < arr.length - 1 && <br />}
+                  </span>
+                ))}
               </h1>
               <p className="text-white/75 text-base md:text-lg leading-relaxed mb-8 whitespace-pre-line font-sans">
                 {slide.description}
